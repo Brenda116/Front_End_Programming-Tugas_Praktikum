@@ -1,17 +1,37 @@
 import type { Metadata } from "next";
+import { Poppins, Lora, Averia_Libre, Grandstander } from "next/font/google";
 import localFont from "next/font/local";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+// GOOGLE FONTS
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-lora",
+  style: ["normal", "italic"],
 });
+
+const averiaLibre = Averia_Libre({
+  subsets: ['latin'],
+  weight: ['400','700'],
+  variable: '--font-averia',
+})
+
+const grandstander = Grandstander({
+  subsets: ['latin'],
+  weight: ['400','700'],
+  variable: '--font-grandstander',
+})
+
+// CUSTOM FONT: IMPERIAL SAINT (IMPERIAL SCRIPT)
+// Using @import via globals.css because Next/font doesn't support this font
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,12 +40,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className={`${poppins.variable} ${lora.variable} ${averiaLibre.variable} ${grandstander.variable}`}>
         {children}
       </body>
     </html>
